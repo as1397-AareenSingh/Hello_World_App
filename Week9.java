@@ -2,16 +2,23 @@ import java.util.Scanner;
 
 class Week9 {
 
-    // Method using charAt()
-    public static boolean compareStrings(String s1, String s2) {
-        if (s1.length() != s2.length()) {
-            return false;
+    // Create substring manually
+    public static String createSubstring(String str, int start, int end) {
+        String result = "";
+
+        for (int i = start; i < end; i++) {
+            result += str.charAt(i);
         }
 
+        return result;
+    }
+
+    // Compare strings using charAt
+    public static boolean compareStrings(String s1, String s2) {
+        if (s1.length() != s2.length()) return false;
+
         for (int i = 0; i < s1.length(); i++) {
-            if (s1.charAt(i) != s2.charAt(i)) {
-                return false;
-            }
+            if (s1.charAt(i) != s2.charAt(i)) return false;
         }
         return true;
     }
@@ -19,22 +26,27 @@ class Week9 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter first string: ");
-        String s1 = sc.next();
+        System.out.print("Enter string: ");
+        String str = sc.next();
 
-        System.out.print("Enter second string: ");
-        String s2 = sc.next();
+        System.out.print("Enter start index: ");
+        int start = sc.nextInt();
 
-        boolean result1 = compareStrings(s1, s2);
-        boolean result2 = s1.equals(s2);
+        System.out.print("Enter end index: ");
+        int end = sc.nextInt();
 
-        System.out.println("Using charAt(): " + result1);
-        System.out.println("Using equals(): " + result2);
+        String manual = createSubstring(str, start, end);
+        String builtin = str.substring(start, end);
 
-        if (result1 == result2) {
-            System.out.println("Both methods give the same result.");
+        System.out.println("Substring using charAt(): " + manual);
+        System.out.println("Substring using substring(): " + builtin);
+
+        boolean result = compareStrings(manual, builtin);
+
+        if (result) {
+            System.out.println("Both substrings are equal.");
         } else {
-            System.out.println("Results are different.");
+            System.out.println("Substrings are not equal.");
         }
     }
 }
