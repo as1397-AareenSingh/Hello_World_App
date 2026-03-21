@@ -2,18 +2,26 @@ import java.util.Scanner;
 
 class week7 {
 
-    public static int calculateHandshakes(int n) {
-        return (n * (n - 1)) / 2;
+    public static double calculateRounds(double a, double b, double c) {
+        double perimeter = a + b + c;
+        double totalDistance = 5000; // 5 km = 5000 meters
+        return totalDistance / perimeter;
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter number of students: ");
-        int n = sc.nextInt();
+        System.out.print("Enter side 1: ");
+        double a = sc.nextDouble();
 
-        int handshakes = calculateHandshakes(n);
+        System.out.print("Enter side 2: ");
+        double b = sc.nextDouble();
 
-        System.out.println("Maximum number of handshakes = " + handshakes);
+        System.out.print("Enter side 3: ");
+        double c = sc.nextDouble();
+
+        double rounds = calculateRounds(a, b, c);
+
+        System.out.println("Number of rounds required = " + rounds);
     }
 }
