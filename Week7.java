@@ -1,76 +1,41 @@
 import java.util.Scanner;
 
-import java.util.Scanner;
-
 class week7 {
 
-    // Method to find factors and store in array
-    public static int[] getFactors(int num) {
-        int count = 0;
-
-        // First loop → count factors
-        for (int i = 1; i <= num; i++) {
-            if (num % i == 0) {
-                count++;
-            }
+    // Recursive method
+    public static int recursiveSum(int n) {
+        if (n == 1) {
+            return 1;
         }
-
-        // Create array
-        int[] factors = new int[count];
-        int index = 0;
-
-        // Second loop → store factors
-        for (int i = 1; i <= num; i++) {
-            if (num % i == 0) {
-                factors[index++] = i;
-            }
-        }
-
-        return factors;
+        return n + recursiveSum(n - 1);
     }
 
-    // Method to find sum
-    public static int getSum(int[] arr) {
-        int sum = 0;
-        for (int x : arr) {
-            sum += x;
-        }
-        return sum;
-    }
-
-    // Method to find product
-    public static int getProduct(int[] arr) {
-        int product = 1;
-        for (int x : arr) {
-            product *= x;
-        }
-        return product;
-    }
-
-    // Method to find sum of squares
-    public static double getSquareSum(int[] arr) {
-        double sum = 0;
-        for (int x : arr) {
-            sum += Math.pow(x, 2);
-        }
-        return sum;
+    // Formula method
+    public static int formulaSum(int n) {
+        return n * (n + 1) / 2;
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter a number: ");
-        int num = sc.nextInt();
+        System.out.print("Enter a natural number: ");
+        int n = sc.nextInt();
 
-        int[] factors = getFactors(num);
-
-        System.out.print("Factors are: ");
-        for (int x : factors) {
-            System.out.print(x + " ");
+        if (n <= 0) {
+            System.out.println("Not a natural number!");
+            return;
         }
 
-        System.out.println("\nSum of factors = " + getSum(factors));
-        System.out.println("Product of factors = " + getProduct(factors));
-        System.out.println("Sum of squares of factors = " + getSquareSum(factors));
+        int sum1 = recursiveSum(n);
+        int sum2 = formulaSum(n);
+
+        System.out.println("Sum using recursion = " + sum1);
+        System.out.println("Sum using formula = " + sum2);
+
+        if (sum1 == sum2) {
+            System.out.println("Both results are correct and equal.");
+        } else {
+            System.out.println("Results do not match!");
+        }
     }
 }
