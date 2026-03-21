@@ -2,17 +2,23 @@ public class Helloworld
 {
     public static void main(String[] args)
     {
-        String name;
-
         if(args.length > 0)
         {
-            name = args[0];
+            System.out.print("Hello ");
+
+            for(int i = 0; i < args.length; i++)
+            {
+                System.out.print(args[i]);
+
+                if(i < args.length - 1)
+                {
+                    System.out.print(", ");
+                }
+            }
         }
         else
         {
-            name = "World";
+            System.out.print("Hello World");
         }
-
-        System.out.println("Hello " + name);
     }
 }
