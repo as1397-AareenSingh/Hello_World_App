@@ -14,74 +14,50 @@ class Week9 {
         return count;
     }
 
-    // Method to split manually
-    public static String[] manualSplit(String str) {
+    // Method to find unique characters
+    public static char[] getUniqueChars(String str) {
         int len = findLength(str);
 
-        // Count words (spaces + 1)
-        int wordCount = 1;
+        char[] temp = new char[len]; // max possible size
+        int index = 0;
+
         for (int i = 0; i < len; i++) {
-            if (str.charAt(i) == ' ') {
-                wordCount++;
-            }
-        }
+            char current = str.charAt(i);
+            boolean isUnique = true;
 
-        String[] words = new String[wordCount];
-
-        int start = 0, index = 0;
-
-        for (int i = 0; i <= len; i++) {
-            if (i == len || str.charAt(i) == ' ') {
-                String word = "";
-
-                for (int j = start; j < i; j++) {
-                    word += str.charAt(j);
+            // check with previous characters
+            for (int j = 0; j < i; j++) {
+                if (current == str.charAt(j)) {
+                    isUnique = false;
+                    break;
                 }
+            }
 
-                words[index++] = word;
-                start = i + 1;
+            if (isUnique) {
+                temp[index++] = current;
             }
         }
 
-        return words;
-    }
-
-    // Compare two string arrays
-    public static boolean compareArrays(String[] a, String[] b) {
-        if (a.length != b.length) return false;
-
-        for (int i = 0; i < a.length; i++) {
-            if (!a[i].equals(b[i])) return false;
+        // Create final array of exact size
+        char[] result = new char[index];
+        for (int i = 0; i < index; i++) {
+            result[i] = temp[i];
         }
 
-        return true;
+        return result;
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter a sentence: ");
-        String text = sc.nextLine();
+        System.out.print("Enter a string: ");
+        String str = sc.next();
 
-        String[] manual = manualSplit(text);
-        String[] builtin = text.split(" ");
+        char[] uniqueChars = getUniqueChars(str);
 
-        System.out.println("\nManual Split:");
-        for (String w : manual) {
-            System.out.println(w);
-        }
-
-        System.out.println("\nBuilt-in Split:");
-        for (String w : builtin) {
-            System.out.println(w);
-        }
-
-        boolean result = compareArrays(manual, builtin);
-
-        if (result) {
-            System.out.println("\nBoth methods give the same result.");
-        } else {
-            System.out.println("\nResults are different.");
+        System.out.print("Unique characters: ");
+        for (char c : uniqueChars) {
+            System.out.print(c + " ");
         }
     }
 }
