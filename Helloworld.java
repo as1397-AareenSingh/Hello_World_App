@@ -4,17 +4,8 @@ public class Helloworld
     {
         if(args.length > 0)
         {
-            String result = "Hello ";
-
-            for(String name : args)
-            {
-                result += name + ", ";
-            }
-
-            // Remove last ", "
-            result = result.substring(0, result.length() - 2);
-
-            System.out.println(result);
+            String names = String.join(", ", args);
+            System.out.println("Hello " + names);
         }
         else
         {
