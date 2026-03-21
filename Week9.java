@@ -2,24 +2,25 @@ import java.util.Scanner;
 
 class Week9 {
 
-    // Create substring manually
-    public static String createSubstring(String str, int start, int end) {
-        String result = "";
+    // Manual conversion
+    public static char[] getChars(String str) {
+        char[] arr = new char[str.length()];
 
-        for (int i = start; i < end; i++) {
-            result += str.charAt(i);
+        for (int i = 0; i < str.length(); i++) {
+            arr[i] = str.charAt(i);
         }
 
-        return result;
+        return arr;
     }
 
-    // Compare strings using charAt
-    public static boolean compareStrings(String s1, String s2) {
-        if (s1.length() != s2.length()) return false;
+    // Compare two char arrays
+    public static boolean compareArrays(char[] a, char[] b) {
+        if (a.length != b.length) return false;
 
-        for (int i = 0; i < s1.length(); i++) {
-            if (s1.charAt(i) != s2.charAt(i)) return false;
+        for (int i = 0; i < a.length; i++) {
+            if (a[i] != b[i]) return false;
         }
+
         return true;
     }
 
@@ -29,24 +30,25 @@ class Week9 {
         System.out.print("Enter string: ");
         String str = sc.next();
 
-        System.out.print("Enter start index: ");
-        int start = sc.nextInt();
+        char[] manual = getChars(str);
+        char[] builtin = str.toCharArray();
 
-        System.out.print("Enter end index: ");
-        int end = sc.nextInt();
+        System.out.print("Manual char array: ");
+        for (char c : manual) {
+            System.out.print(c + " ");
+        }
 
-        String manual = createSubstring(str, start, end);
-        String builtin = str.substring(start, end);
+        System.out.print("\nBuilt-in char array: ");
+        for (char c : builtin) {
+            System.out.print(c + " ");
+        }
 
-        System.out.println("Substring using charAt(): " + manual);
-        System.out.println("Substring using substring(): " + builtin);
-
-        boolean result = compareStrings(manual, builtin);
+        boolean result = compareArrays(manual, builtin);
 
         if (result) {
-            System.out.println("Both substrings are equal.");
+            System.out.println("\nBoth arrays are equal.");
         } else {
-            System.out.println("Substrings are not equal.");
+            System.out.println("\nArrays are not equal.");
         }
     }
 }
