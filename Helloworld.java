@@ -1,14 +1,18 @@
-public class oopsbannerapp
+public class Helloworld
 {
     public static void main(String[] args)
     {
+        String name;
+
         if(args.length > 0)
         {
-            System.out.println("Hello " + args[0] + "! Welcome to the application.");
+            name = args[0];
         }
         else
         {
-            System.out.println("Please provide your name as a command-line argument.");
+            name = "World";
         }
+
+        System.out.println("Hello " + name);
     }
 }
