@@ -6,19 +6,21 @@ public class Helloworld
         {
             System.out.print("Hello ");
 
-            for(int i = 0; i < args.length; i++)
-            {
-                System.out.print(args[i]);
+            boolean first = true;
 
-                if(i < args.length - 1)
+            for(String name : args)
+            {
+                if(!first)
                 {
                     System.out.print(", ");
                 }
+                System.out.print(name);
+                first = false;
             }
         }
         else
         {
-            System.out.print("Hello World");
+            System.out.print("Hello, World!");
         }
     }
 }
